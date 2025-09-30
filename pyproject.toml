@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "acuvera-backend"
+version = "0.1.0"
+description = "Acuvera waste classification backend"
+authors = ["Acuvera Team"]
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.0"}
+python-multipart = "^0.0.9"
+Pillow = "^10.4.0"
+openai = "^1.12.0"
+python-dotenv = "^1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+httpx = "^0.27.0"
+
+[tool.poetry.scripts]
+acuvera = "app.main:run"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
